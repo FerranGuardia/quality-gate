@@ -1,0 +1,104 @@
+rules:
+  # --- Hardcoded secrets ---
+  - id: hardcoded-api-key
+    patterns:
+      - pattern-regex: (?i)(api[_-]?key|apikey)\s*[:=]\s*["'][a-zA-Z0-9_\-]{16,}["']
+    message: "Hardcoded API key detected. Use environment variables instead."
+    languages: [generic]
+    severity: ERROR
+    metadata:
+      category: security
+      gate-action: block
+
+  - id: hardcoded-secret
+    patterns:
+      - pattern-regex: (?i)(secret|password|passwd|token|auth_token|access_token|private_key)\s*[:=]\s*["'][^"']{8,}["']
+    message: "Hardcoded secret/password detected. Use environment variables instead."
+    languages: [generic]
+    severity: ERROR
+    metadata:
+      category: security
+      gate-action: block
+    paths:
+      exclude:
+        - "*.test.*"
+        - "*.spec.*"
+        - "*.stories.*"
+        - "**/tests/**"
+        - "**/__tests__/**"
+        - "**/stories/**"
+        - "**/*.mdx"
+        - "**/*.md"
+
+  - id: hardcoded-connection-string
+    patterns:
+      - pattern-regex: (?i)(postgres|mysql|mongodb|redis|amqp):\/\/[^"\s]+:[^"\s]+@
+    message: "Hardcoded database connection string with credentials. Use environment variables."
+    languages: [generic]
+    severity: ERROR
+    metadata:
+      category: security
+      gate-action: block
+
+  # --- Dangerous code-running functions (JS/TS) ---
+  - id: no-eval-js
+    patterns:
+      - pattern: eval(...)
+    message: "Banned function: executes arbitrary code. Remove it."
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      category: security
+      gate-action: block
+
+  # --- Dangerous code-running functions (Python) ---
+  - id: no-eval-python
+    patterns:
+      - pattern: eval(...)
+    message: "Banned function: executes arbitrary code. Remove it."
+    languages: [python]
+    severity: ERROR
+    metadata:
+      category: security
+      gate-action: block
+
+  - id: no-exec-python
+    pattern: exec(...)
+    message: "Banned function: executes arbitrary code. Remove it."
+    languages: [python]
+    severity: ERROR
+    metadata:
+      category: security
+      gate-action: block
+
+  # --- Unsafe HTML injection (React) ---
+  - id: no-dangerous-inner-html
+    patterns:
+      - pattern-regex: dangerouslySetInnerHTML
+    message: "Unsafe HTML injection pattern. Sanitize content or use safe alternatives."
+    languages: [generic]
+    severity: ERROR
+    metadata:
+      category: security
+      gate-action: block
+
+  # --- Raw SQL via string interpolation ---
+  - id: no-string-concat-sql-js
+    patterns:
+      - pattern-regex: (query|raw)\(\s*[`"'].*\$\{
+    message: "Possible SQL injection via string interpolation. Use parameterized queries."
+    languages: [generic]
+    severity: ERROR
+    metadata:
+      category: security
+      gate-action: block
+
+  - id: no-string-concat-sql-python
+    patterns:
+      - pattern-regex: \.execute\(\s*f["']
+    message: "Possible SQL injection via f-string. Use parameterized queries."
+    languages: [generic]
+    severity: ERROR
+    metadata:
+      category: security
+      gate-action: block

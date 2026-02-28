@@ -1,0 +1,5 @@
+# Root Semgrep config — imports all rule files
+# Usage: semgrep --config path/to/this/config.yml <target>
+rules: []
+# Semgrep auto-loads all .yml files in the same directory when you pass --config <directory>
+# So point semgrep at the semgrep/ folder: semgrep --config .quality-gate/semgrep/ .

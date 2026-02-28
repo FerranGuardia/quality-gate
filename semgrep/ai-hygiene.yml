@@ -1,0 +1,84 @@
+rules:
+  # --- Debug logging left behind ---
+  - id: no-console-log
+    patterns:
+      - pattern: console.log(...)
+    message: "Remove console.log before committing. Use a proper logger if needed."
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      category: ai-hygiene
+      gate-action: block
+
+  - id: no-console-debug
+    patterns:
+      - pattern: console.debug(...)
+    message: "Remove console.debug before committing."
+    languages: [javascript, typescript]
+    severity: WARNING
+    metadata:
+      category: ai-hygiene
+      gate-action: block
+
+  - id: no-print-python
+    patterns:
+      - pattern: print(...)
+    message: "Remove print() before committing. Use a proper logger if needed."
+    languages: [python]
+    severity: WARNING
+    metadata:
+      category: ai-hygiene
+      gate-action: warn
+
+  # --- Lint/type-check bypasses ---
+  - id: no-eslint-disable
+    patterns:
+      - pattern-regex: \/[\/\*]\s*eslint-disable
+    message: "Do not disable ESLint rules. Fix the underlying issue instead."
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      category: ai-hygiene
+      gate-action: block
+
+  - id: no-ts-ignore
+    patterns:
+      - pattern-regex: \/[\/\*]\s*@ts-(ignore|nocheck|expect-error)
+    message: "Do not bypass TypeScript checks. Fix the type error instead."
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      category: ai-hygiene
+      gate-action: block
+
+  # --- Deferred work comments ---
+  - id: no-todo-comments
+    patterns:
+      - pattern-regex: \/[\/\*]\s*(TODO|FIXME|HACK|XXX|WORKAROUND)\b
+    message: "No TODO/FIXME/HACK comments allowed. Complete the work or create a task."
+    languages: [javascript, typescript, python]
+    severity: WARNING
+    metadata:
+      category: ai-hygiene
+      gate-action: block
+
+  # --- TypeScript `any` type ---
+  - id: no-any-type
+    patterns:
+      - pattern-regex: ":\\s*any\\b"
+    message: "Do not use 'any' type. Provide a proper type annotation."
+    languages: [typescript]
+    severity: WARNING
+    metadata:
+      category: ai-hygiene
+      gate-action: block
+
+  - id: no-any-cast
+    patterns:
+      - pattern-regex: "as\\s+any\\b"
+    message: "Do not cast to 'any'. Use a proper type instead."
+    languages: [typescript]
+    severity: WARNING
+    metadata:
+      category: ai-hygiene
+      gate-action: block

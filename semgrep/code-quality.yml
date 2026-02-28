@@ -1,0 +1,49 @@
+rules:
+  # --- Empty catch blocks (JS/TS) ---
+  - id: no-empty-catch-js
+    pattern: |
+      try {
+        ...
+      } catch ($ERR) {
+      }
+    message: "Empty catch block. Handle or log the error, do not swallow it."
+    languages: [javascript, typescript]
+    severity: ERROR
+    metadata:
+      category: code-quality
+      gate-action: block
+
+  # --- Empty except:pass (Python) ---
+  - id: no-empty-catch-python
+    pattern: |
+      try:
+          ...
+      except ...:
+          pass
+    message: "Bare except with pass. Handle or log the error, do not swallow it."
+    languages: [python]
+    severity: ERROR
+    metadata:
+      category: code-quality
+      gate-action: block
+
+  # --- Magic numbers in logic (JS/TS only, not generic to avoid noise) ---
+  # Only flags numbers in comparisons and assignments in .ts/.tsx/.js/.jsx files
+  # Excludes: 0, 1, -1, common HTTP codes, common thresholds
+  - id: no-magic-numbers-js
+    patterns:
+      - pattern-regex: "(===|!==|>=|<=|>|<)\\s*(?!0\\b|1\\b|-1\\b|100\\b|200\\b|201\\b|204\\b|301\\b|302\\b|400\\b|401\\b|403\\b|404\\b|500\\b)\\d{2,}\\b"
+    message: "Magic number in comparison. Extract to a named constant."
+    languages: [typescript, javascript]
+    severity: WARNING
+    metadata:
+      category: code-quality
+      gate-action: warn
+    paths:
+      exclude:
+        - "*.stories.*"
+        - "*.test.*"
+        - "*.spec.*"
+        - "**/stories/**"
+        - "**/tests/**"
+        - "**/__tests__/**"

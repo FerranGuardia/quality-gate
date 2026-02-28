@@ -1,0 +1,27 @@
+# quality-gate configuration — copy to your project root as "gate.config"
+# All values are optional; defaults shown below.
+
+# Max lines per changed file (0 = skip check)
+MAX_FILE_LINES=600
+
+# Minimum unit test coverage percentage (0 = skip check)
+COVERAGE_THRESHOLD=90
+
+# Command to run tests with coverage output
+TEST_COMMAND="npm run test:unit -- --coverage"
+
+# Task documentation paths
+TASK_DIR=".claude/tasks"
+COMPLETED_DIR=".claude/tasks/completed"
+
+# Skip specific checks (true/false)
+SKIP_TASK_DOCS=false
+SKIP_COVERAGE=false
+SKIP_FILE_SIZE=false
+SKIP_SEMGREP=false
+
+# Git ref to diff against for file-size check
+BASE_REF="HEAD~1"
+
+# Extra args to pass to semgrep
+EXTRA_SEMGREP_ARGS=""
